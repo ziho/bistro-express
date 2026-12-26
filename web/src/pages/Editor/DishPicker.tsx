@@ -93,7 +93,7 @@ export function DishPicker({ dishes, selectedIds, onToggle }: Props) {
         onChange={setFilter}
         groups={sections}
         tags={tags}
-        groupLabel="按菜单分区和标签筛选"
+        groupLabel="按菜单分区筛选"
         selectedCount={selected.size}
         placeholder="搜菜名、分区、标签或主料"
       />

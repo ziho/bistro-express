@@ -1,10 +1,12 @@
 :root {
+  color-scheme: light;
   /* Palette: cream paper, tomato/coral, butter yellow, warm dark ink. */
   --cream: #fff8ee;
   --cream-2: #fcefd9;
   --paper: #fffdf8;
   --tomato: #c9422b; /* white text on this passes WCAG AA */
   --tomato-dark: #a83521;
+  --tomato-hover: #a83521;
   --coral: #ff7a5c;
   --coral-soft: #f8e5df;
   --butter: #ffd66b;
@@ -59,4 +61,54 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* Keep the admin console light while the guest pages follow the device appearance. */
+@media (prefers-color-scheme: dark) {
+  #root:has(.guest-shell),
+  #root:has(.gate) {
+    color-scheme: dark;
+    --cream: #171714;
+    --cream-2: #302c26;
+    --paper: #24231f;
+    --tomato-dark: #ff9d86;
+    --tomato-hover: #a83521;
+    --coral: #ff967d;
+    --coral-soft: #432a26;
+    --butter: #f0d393;
+    --butter-strong: #e7be69;
+    --butter-soft: #3e331c;
+    --leaf: #a2d3b6;
+    --leaf-soft: #203b2d;
+    --sky: #9cc7ff;
+    --sky-soft: #23364e;
+    --ink: #f6f1e9;
+    --ink-2: #e4dcd2;
+    --muted: #c6bdb1;
+    --line: #464137;
+    --line-strong: #675e51;
+    --ring: 0 0 0 3px rgba(255, 157, 134, 0.25);
+    --danger: #ff9d86;
+    --ok: #a2d3b6;
+    --surface-muted: #302c26;
+    --surface-peach: #3e3024;
+    --surface-blush: #432a26;
+    --shadow-sm: none;
+    --shadow: none;
+    --shadow-lg: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+    color: var(--ink);
+    background: var(--cream);
+  }
+
+  html:has(.guest-shell),
+  html:has(.gate) {
+    color-scheme: dark;
+    background: #171714;
+    scrollbar-color: #675e51 #171714;
+  }
+
+  body:has(.guest-shell),
+  body:has(.gate) {
+    background: #171714;
+  }
 }

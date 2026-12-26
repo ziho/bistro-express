@@ -10,6 +10,7 @@ import { CatalogAdmin } from './CatalogAdmin';
 import { NotificationsAdmin } from './NotificationsAdmin';
 import { PlansAdmin } from './PlansAdmin';
 import { VenueTagsAdmin } from './VenueTagsAdmin';
+import { JournalSettings } from './JournalSettings';
 
 const TABS = [
   { to: 'overview', label: '概览', Icon: LayoutGrid },
@@ -68,6 +69,7 @@ export default function AdminApp() {
         <Route path="plans" element={<PlansAdmin />} />
         <Route path="notifications" element={<NotificationsAdmin />} />
         <Route path="settings" element={<BarkSettingsPage />} />
+        <Route path="journal" element={<JournalSettings />} />
       </Route>
       <Route path="*" element={<Navigate to="/admin" replace />} />
     </Routes>

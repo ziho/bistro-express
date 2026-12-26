@@ -63,12 +63,19 @@ export function CatalogFilters({ value, onChange, groups, tags, groupLabel, sele
             {g}
           </button>
         ))}
-        {tags.map((t) => (
-          <button key={`t-${t}`} type="button" className="chip chip-tag" aria-pressed={value.tag === t} onClick={() => set({ tag: value.tag === t ? '' : t })}>
-            #{t}
-          </button>
-        ))}
       </div>
+      {tags.length > 0 && (
+        <details className="filter-tag-details">
+          <summary>{value.tag ? `标签 · #${value.tag}` : '更多标签'}</summary>
+          <div className="chip-row" role="group" aria-label="按标签筛选">
+            {tags.map((t) => (
+              <button key={`t-${t}`} type="button" className="chip chip-tag" aria-pressed={value.tag === t} onClick={() => set({ tag: value.tag === t ? '' : t })}>
+                #{t}
+              </button>
+            ))}
+          </div>
+        </details>
+      )}
     </div>
   );
 }

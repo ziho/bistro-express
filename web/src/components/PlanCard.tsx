@@ -6,12 +6,12 @@ import { planDisplay, planItemsText } from '../lib/planView';
 import { NotificationBadge, SavedBadge } from './NotificationBadge';
 import { OutingIcon, outingClass } from './OutingIcon';
 
-export function PlanCard({ plan, showDate = false, standard = false }: { plan: Plan; showDate?: boolean; standard?: boolean }) {
+export function PlanCard({ plan, showDate = false, standard = false, fromHistory = false }: { plan: Plan; showDate?: boolean; standard?: boolean; fromHistory?: boolean }) {
   const view = planDisplay(plan);
   const cancelled = plan.status === 'cancelled';
   const labels = standard ? OUTING_STANDARD_LABEL : OUTING_LABEL;
   return (
-    <Link to={`/plans/${plan.id}`} className={`plan-card ${cancelled ? 'is-cancelled' : ''}`}>
+    <Link to={`/plans/${plan.id}`} state={fromHistory ? { fromHistory: true } : undefined} className={`plan-card ${cancelled ? 'is-cancelled' : ''}`}>
       <div className={`plan-card-icon ${outingClass(plan)}`} aria-hidden="true">
         <OutingIcon plan={plan} />
       </div>

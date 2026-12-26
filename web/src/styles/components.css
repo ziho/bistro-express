@@ -59,8 +59,8 @@
     border-color: var(--line-strong);
   }
   .btn-primary:hover:not(:disabled) {
-    background: var(--tomato-dark);
-    border-color: var(--tomato-dark);
+    background: var(--tomato-hover);
+    border-color: var(--tomato-hover);
   }
   .btn-butter:hover:not(:disabled) {
     background: var(--cream-2);
@@ -1238,11 +1238,15 @@
   flex: 1;
   min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   min-height: var(--tap);
   padding: var(--space-2) 0;
   text-decoration: none;
   color: var(--ink);
 }
+.draft-link > strong,
+.draft-link > span { grid-column: 1; overflow-wrap: anywhere; }
+.draft-link-chevron { grid-column: 2; grid-row: 1 / 3; align-self: center; width: 18px; height: 18px; color: var(--muted); }
 
 /* ---------- Plan detail ---------- */
 .plan-detail-head {
@@ -1409,4 +1413,14 @@
   66% {
     transform: rotate(8deg);
   }
+}
+
+@media (prefers-color-scheme: dark) {
+  #root:has(.guest-shell) .badge-saved { color: var(--leaf); }
+  #root:has(.guest-shell) .badge-ok { color: var(--sky); }
+  #root:has(.guest-shell) .badge-wait { color: var(--butter); }
+  #root:has(.guest-shell) .badge-bad { background: var(--coral-soft); }
+  #root:has(.guest-shell) .saved-celebration { border-color: var(--leaf); }
+  #root:has(.guest-shell) .toast-error { background: #9c2d1f; color: #fff; }
+  #root:has(.guest-shell) .btn-danger-solid { background: #a32d1d; border-color: #a32d1d; color: #fff; }
 }

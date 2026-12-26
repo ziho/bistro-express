@@ -19,6 +19,8 @@ interface RequestOptions {
   jsonText?: string;
   form?: FormData;
   idempotencyKey?: string;
+  journalToken?: string;
+  keepalive?: boolean;
   signal?: AbortSignal;
 }
 
@@ -35,6 +37,7 @@ export async function api<T>(method: string, path: string, opts: RequestOptions 
     body = opts.form;
   }
   if (opts.idempotencyKey) headers['idempotency-key'] = opts.idempotencyKey;
+  if (opts.journalToken) headers.authorization = 'Bearer ' + opts.journalToken;
 
   let res: Response;
   try {
@@ -44,6 +47,7 @@ export async function api<T>(method: string, path: string, opts: RequestOptions 
       body,
       credentials: 'same-origin',
       cache: 'no-store',
+      keepalive: opts.keepalive,
       signal: opts.signal,
     });
   } catch {

@@ -67,7 +67,8 @@ export function EditorPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const toast = useToast();
-  const wide = useMediaQuery('(min-width: 760px)');
+  // Keep the picker full-width on a portrait tablet; its filter row and cards need room.
+  const wide = useMediaQuery('(min-width: 960px)');
   const catalog = useCatalog();
   const plan = usePlan(planId);
   const { draft, update, setStep, restored, resetFromPlan, setRestored, discard } = useEditorDraft({ planId, plan: plan.data, today });

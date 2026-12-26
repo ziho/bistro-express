@@ -13,6 +13,7 @@ import { mapLinkRoutes } from './mapLink.js';
 import { notificationRoutes } from './notifications.js';
 import { restaurantImportRoutes } from './restaurantImport.js';
 import { venueTagRoutes } from './venueTags.js';
+import { setJournalPassword } from './journal.js';
 
 function itemId(c: Ctx): string {
   const id = c.req.param('id') ?? '';
@@ -151,6 +152,7 @@ export function adminRoutes() {
     await next();
   });
   r.get('/me', (c) => ok(c, { admin: true }));
+  r.post('/journal/password', setJournalPassword);
   r.route('/', catalogRoutes());
   r.route('/', mediaRoutes());
   r.route('/', notificationRoutes());

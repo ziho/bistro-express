@@ -44,56 +44,83 @@
   border-radius: var(--radius-sm);
   background: var(--coral-soft);
 }
-.shop-counts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
+.shop-overview-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+.shop-overview-main p {
   margin: 0;
-  font-weight: 500;
 }
-.shop-counts > span {
-  display: grid;
-  gap: var(--space-1);
-  color: var(--ink-2);
-  font-size: 0.85rem;
-}
-.shop-counts strong {
-  font-size: 1.5rem;
-  font-weight: 650;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
-.shop-counts > span:first-child,
-.shop-counts > span:first-child strong {
+.shop-need {
   color: var(--tomato-dark);
+  font-weight: 650;
 }
-.shop-progress {
+.shop-need strong {
+  margin-inline: 4px;
+  font-size: 2rem;
+  font-weight: 650;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.shop-ready {
+  color: var(--ink-2);
+  font-size: 0.9rem;
+}
+.shop-ready strong {
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+.shop-overview-details {
+  border-top: 1px solid var(--line-strong);
+  padding-top: var(--space-2);
+}
+.shop-overview-details > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  cursor: pointer;
+  color: var(--tomato-dark);
+  font-size: 0.9rem;
+  font-weight: 650;
+  list-style: none;
+}
+.shop-overview-details > summary::-webkit-details-marker {
+  display: none;
+}
+.shop-overview-details > summary::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.shop-overview-details[open] > summary::after {
+  transform: rotate(225deg);
+}
+.shop-overview-details dl {
   display: grid;
   gap: var(--space-2);
-  color: var(--ink-2);
+  margin: 0 0 var(--space-3);
 }
-.shop-progress progress {
-  display: block;
-  width: 100%;
-  height: 5px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  overflow: hidden;
-  appearance: none;
-  background: var(--paper);
-  color: var(--tomato);
+.shop-overview-details dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-2);
 }
-.shop-progress progress::-webkit-progress-bar {
-  background: var(--paper);
+.shop-overview-details dd {
+  margin: 0;
+  font-weight: 650;
 }
-.shop-progress progress::-webkit-progress-value {
-  border-radius: var(--radius-pill);
-  background: var(--tomato);
-}
-.shop-progress progress::-moz-progress-bar {
-  border-radius: var(--radius-pill);
-  background: var(--tomato);
+.shop-overview-details p {
+  margin: 0;
 }
 .shop-subtitle {
   font-size: 0.95rem;
@@ -106,8 +133,24 @@
   background: var(--cream);
 }
 .shop-all-done {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--coral-soft);
+}
+.shop-all-done > svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
   color: var(--tomato-dark);
-  font-weight: 650;
+}
+.shop-all-done strong {
+  color: var(--ink);
+}
+.shop-all-done p {
+  margin: 2px 0 0;
+  color: var(--ink-2);
+  font-size: 0.875rem;
 }
 .shop-missing-title {
   margin: 0 0 2px;
@@ -179,7 +222,7 @@
   padding: 2px 10px;
   border-radius: var(--radius-sm);
   background: var(--butter-soft);
-  color: #7a5200;
+  color: var(--ink-2);
   font-size: 0.875rem;
   font-weight: 650;
 }
@@ -421,9 +464,6 @@
 @media (max-width: 420px) {
   .shop-overview {
     padding: var(--space-3);
-  }
-  .shop-counts {
-    gap: var(--space-2);
   }
   .shop-status-btn {
     padding-inline: 8px;

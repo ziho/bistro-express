@@ -228,6 +228,9 @@
   background: var(--butter-soft);
   color: #7a5200;
 }
+@media (prefers-color-scheme: dark) {
+  #root:has(.guest-shell) .pantry-state-missing { color: var(--butter); }
+}
 .pantry-state-unknown {
   background: var(--cream-2);
   color: var(--ink-2);

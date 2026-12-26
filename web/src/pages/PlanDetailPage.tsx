@@ -22,6 +22,7 @@ import { cloneToDraft, isEditable, planDisplay } from '../lib/planView';
 import { NotFoundPage } from './NotFoundPage';
 import { PlanCalendar } from './PlanCalendar';
 import { ShoppingSection } from './Shopping/ShoppingSection';
+import '../styles/history-detail.css';
 
 /** The restaurant as it was frozen in the plan; the photo is shown only when there is one. */
 function ChosenRestaurant({ restaurant: r }: { restaurant: RestaurantSnapshot }) {
@@ -89,6 +90,7 @@ export function PlanDetailPage() {
   const [busy, setBusy] = useState(false);
   const [cancelKey] = useState(newIdempotencyKey);
   const justSaved = (location.state as { justSaved?: string } | null)?.justSaved;
+  const fromHistory = (location.state as { fromHistory?: boolean } | null)?.fromHistory === true;
 
   if (plan.isPending) return <Loading />;
   if (plan.isError || !plan.data) {
@@ -132,9 +134,9 @@ export function PlanDetailPage() {
 
   return (
     <article className="plan-detail">
-      <Link to="/" className="back-link">
+      <Link to={fromHistory ? '/history' : '/'} className="back-link">
         <ArrowLeft aria-hidden="true" />
-        返回安排
+        {fromHistory ? '返回历史' : '返回安排'}
       </Link>
 
       {justSaved && (
@@ -152,13 +154,9 @@ export function PlanDetailPage() {
           <OutingIcon plan={p} />
         </div>
         <div className="plan-detail-title">
-          <p className="muted small">
-            #{p.shortId} · 第 {p.version} 版
-          </p>
-          <h1>
-            {p.mealLabel}
-            <span className="muted"> · {OUTING_LABEL[outingKind(p)]}</span>
-          </h1>
+          <p className="muted small plan-detail-kicker">这次安排</p>
+          <h1>{p.mealLabel}</h1>
+          <p className="plan-detail-kind">{OUTING_LABEL[outingKind(p)]}</p>
           <p className="plan-detail-when">
             {formatDateLabel(view.date)}
             {view.time && (
@@ -216,22 +214,27 @@ export function PlanDetailPage() {
 
       <div className="detail-actions">
         {editable && (
-          <>
-            <Link className="btn btn-primary" to={`/plans/${p.id}/edit`}>
-              <Pencil aria-hidden="true" /> 修改
-            </Link>
-            <button type="button" className="btn btn-ghost btn-danger" onClick={() => setConfirmCancel(true)}>
-              <Ban aria-hidden="true" /> 取消这一餐
-            </button>
-          </>
+          <Link className="btn btn-primary" to={`/plans/${p.id}/edit`}>
+            <Pencil aria-hidden="true" /> 修改
+          </Link>
         )}
-        <button type="button" className="btn btn-butter" onClick={again} disabled={!catalog.data}>
+        <button type="button" className={`btn ${editable ? 'btn-butter' : 'btn-primary'}`} onClick={again} disabled={!catalog.data}>
           <Repeat2 aria-hidden="true" /> 再来一顿
         </button>
+        {editable && (
+          <button type="button" className="btn btn-ghost btn-danger" onClick={() => setConfirmCancel(true)}>
+            <Ban aria-hidden="true" /> 取消这一餐
+          </button>
+        )}
       </div>
-      <p className="muted small">
-        更新于 {new Date(p.updatedAt).toLocaleString('zh-CN')}
-      </p>
+      <details className="plan-record-details">
+        <summary>记录信息</summary>
+        <dl>
+          <div><dt>安排编号</dt><dd>#{p.shortId}</dd></div>
+          <div><dt>版本</dt><dd>第 {p.version} 版</dd></div>
+          <div><dt>最后更新</dt><dd>{new Date(p.updatedAt).toLocaleString('zh-CN')}</dd></div>
+        </dl>
+      </details>
 
       <Sheet
         open={confirmCancel}

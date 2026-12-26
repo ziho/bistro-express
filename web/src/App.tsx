@@ -13,6 +13,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { PlanDetailPage } from './pages/PlanDetailPage';
 
 const AdminApp = lazy(() => import('./admin/AdminApp'));
+const JournalPage = lazy(() => import('./journal/JournalPage'));
 
 function RequireGuest({ children }: { children: ReactNode }) {
   const session = useSession();
@@ -23,6 +24,23 @@ function RequireGuest({ children }: { children: ReactNode }) {
     return <Navigate to={`/gate?next=${encodeURIComponent(next)}`} replace />;
   }
   return <>{children}</>;
+}
+
+function ThemeColor() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const sync = () => {
+      if (meta) meta.content = pathname.startsWith('/admin') || !scheme.matches ? '#FFF8EE' : '#171714';
+    };
+    sync();
+    scheme.addEventListener('change', sync);
+    return () => scheme.removeEventListener('change', sync);
+  }, [pathname]);
+
+  return null;
 }
 
 export function App() {
@@ -38,32 +56,36 @@ export function App() {
   const isInternal = session.data?.listener === 'admin';
 
   return (
-    <Routes>
-      <Route path="/gate" element={<GatePage />} />
-      {isInternal && (
+    <>
+      <ThemeColor />
+      <Routes>
+        <Route path="/gate" element={<GatePage />} />
+        {isInternal && (
+          <Route
+            path="/admin/*"
+            element={
+              <Suspense fallback={<Loading />}>
+                <AdminApp />
+              </Suspense>
+            }
+          />
+        )}
         <Route
-          path="/admin/*"
           element={
-            <Suspense fallback={<Loading />}>
-              <AdminApp />
-            </Suspense>
+            <RequireGuest>
+              <AppShell />
+            </RequireGuest>
           }
-        />
-      )}
-      <Route
-        element={
-          <RequireGuest>
-            <AppShell />
-          </RequireGuest>
-        }
-      >
-        <Route index element={<HomePage />} />
-        <Route path="plans/new" element={<EditorPage />} />
-        <Route path="plans/:id" element={<PlanDetailPage />} />
-        <Route path="plans/:id/edit" element={<EditorPage />} />
-        <Route path="history" element={<HistoryPage />} />
-      </Route>
-      <Route path="*" element={session.isPending ? <Loading /> : <NotFoundPage />} />
-    </Routes>
+        >
+          <Route index element={<HomePage />} />
+          <Route path="plans/new" element={<EditorPage />} />
+          <Route path="plans/:id" element={<PlanDetailPage />} />
+          <Route path="plans/:id/edit" element={<EditorPage />} />
+          <Route path="history" element={<HistoryPage />} />
+          <Route path="journal" element={<Suspense fallback={<Loading />}><JournalPage /></Suspense>} />
+        </Route>
+        <Route path="*" element={session.isPending ? <Loading /> : <NotFoundPage />} />
+      </Routes>
+    </>
   );
 }

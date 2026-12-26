@@ -1,0 +1,129 @@
+.history-page-head {
+  margin-bottom: var(--space-5);
+}
+.history-page-head h1 {
+  margin: 0 0 var(--space-2);
+}
+.history-page-head p {
+  margin: 0;
+}
+.history-controls {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 760px;
+}
+.history-mode-filter {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding: 2px 2px var(--space-2);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.history-mode-filter .chip {
+  flex: none;
+}
+@media (max-width: 380px) {
+  .history-mode-filter {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+  .history-mode-filter .chip {
+    justify-content: center;
+    min-width: 0;
+  }
+}
+.history-result-count {
+  margin: 0;
+}
+.history-filter-empty {
+  margin-top: var(--space-5);
+}
+.history-filter-empty p {
+  margin: 0;
+}
+.history-month .section-title {
+  margin-bottom: var(--space-3);
+}
+
+.plan-detail .plan-detail-head {
+  align-items: flex-start;
+  background: var(--paper);
+  box-shadow: none;
+}
+.plan-detail-kicker {
+  margin: 0 0 var(--space-2);
+}
+.plan-detail .plan-detail-title h1 {
+  margin: 0 0 var(--space-2);
+  line-height: 1.2;
+  font-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.1rem);
+}
+.plan-detail-kind {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin: 0 0 var(--space-3);
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-peach);
+  color: var(--ink-2);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+.plan-detail .detail-actions {
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-4);
+}
+.plan-detail .detail-actions .btn {
+  min-height: var(--tap);
+}
+.plan-record-details {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.plan-record-details > summary {
+  min-height: var(--tap);
+  padding: 12px var(--space-4);
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.plan-record-details > summary:focus-visible {
+  outline-offset: 3px;
+}
+.plan-record-details dl {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.plan-record-details dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.plan-record-details dt {
+  color: var(--muted);
+}
+.plan-record-details dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 520px) {
+  .plan-detail .plan-detail-head {
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+  .plan-detail .plan-detail-mode {
+    width: 40px;
+    height: 40px;
+    flex: none;
+  }
+}

@@ -56,6 +56,11 @@
   background: var(--coral-soft);
   color: #8a2f1d;
 }
+@media (prefers-color-scheme: dark) {
+  #root:has(.guest-shell) .badge-treat,
+  #root:has(.guest-shell) .badge-purpose-treat { color: var(--sky); }
+  #root:has(.guest-shell) .badge-purpose-meal { color: var(--tomato-dark); }
+}
 .purpose-badges {
   display: inline-flex;
   flex-wrap: wrap;

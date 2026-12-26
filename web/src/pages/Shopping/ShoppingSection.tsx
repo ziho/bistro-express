@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { ClipboardList, RefreshCw, Refrigerator, WifiOff } from 'lucide-react';
+import { ClipboardList, Heart, RefreshCw, Refrigerator, WifiOff } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { SHOPPING_LIMITS } from '../../../../shared/constants';
 import { pantryCandidates } from '../../../../shared/pantry';
@@ -255,25 +255,21 @@ function ShoppingBody({ list, online, busy, refreshFailed, problem, onDismissPro
   return (
     <>
       <div className="shop-overview">
-        <p className="shop-counts">
-          <span><span>待采购</span> <strong>{list.counts.pending}</strong></span>
-          <span><span>家里已有</span> <strong>{list.counts.have}</strong></span>
-          <span><span>已买好</span> <strong>{list.counts.bought}</strong></span>
-        </p>
-        {list.items.length > 0 && (
-          <div className="shop-progress">
-            <span className="small">已准备好 {list.counts.have + list.counts.bought} / {list.items.length} 样</span>
-            <progress
-              aria-label="采购准备进度"
-              value={list.counts.have + list.counts.bought}
-              max={list.items.length}
-            />
-          </div>
-        )}
+        <div className="shop-overview-main" aria-live="polite">
+          <p className="shop-need">待采购 <strong>{list.counts.pending}</strong> 样</p>
+          <p className="shop-ready">已准备好 <strong>{list.counts.have + list.counts.bought} / {list.items.length}</strong> 样</p>
+        </div>
+        <details className="shop-overview-details">
+          <summary>查看状态明细</summary>
+          <dl>
+            <div><dt>家里已有</dt><dd>{list.counts.have} 样</dd></div>
+            <div><dt>已买好</dt><dd>{list.counts.bought} 样</dd></div>
+          </dl>
+          <p className="muted small">
+            按食材种类计数。「家里已有」表示够这一餐用。状态和补充项会和另一台设备共享，打开或切回这个页面时自动刷新。
+          </p>
+        </details>
       </div>
-      <p className="muted small">
-        按食材种类计数。「家里已有」表示够这一餐用。状态和补充项会和另一台设备共享，打开或切回这个页面时自动刷新。
-      </p>
 
       {list.lockReason && <p className="notice notice-sky small">{LOCK_TEXT[list.lockReason]}</p>}
       {list.writable && !online && (
@@ -324,7 +320,15 @@ function ShoppingBody({ list, online, busy, refreshFailed, problem, onDismissPro
       {list.items.length === 0 ? (
         <p className="muted shop-empty">张清单仲未有嘢。{list.writable ? '仲有嘢要买，可以喺下面自己加。' : ''}</p>
       ) : pending.length === 0 ? (
-        <p className="shop-empty shop-all-done">要买嘅都准备好晒。</p>
+        list.writable ? (
+          <div className="shop-empty shop-all-done">
+            <Heart aria-hidden="true" />
+            <div>
+              <strong>都准备好啦</strong>
+              <p>就等你哋两个开饭啦。</p>
+            </div>
+          </div>
+        ) : <p className="shop-empty">要买嘅都准备好晒。</p>
       ) : (
         <ul className="shop-list" aria-label="待采购">
           {pending.map((item) => (

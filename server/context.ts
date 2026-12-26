@@ -17,6 +17,7 @@ import { createPlanRepo } from './repos/plans.js';
 import { createSessionRepo } from './repos/sessions.js';
 import { createShoppingRepo } from './repos/shopping.js';
 import { createPlanService } from './services/planService.js';
+import { createJournal } from './services/journal.js';
 import { createRestaurantImporter } from './services/restaurantImport.js';
 import { createShoppingService } from './services/shoppingService.js';
 import { syncShoppingAfterPlanWrite } from './services/shoppingState.js';
@@ -111,6 +112,7 @@ export function createAppContext(config: AppConfig, opts: ContextOptions = {}) {
     repos,
     provider,
     worker,
+    journal: createJournal(db, clock),
     planService,
     shoppingService,
     restaurantImporter,

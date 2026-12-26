@@ -1,4 +1,4 @@
-import { CalendarPlus, CupSoda } from 'lucide-react';
+import { CalendarPlus, ChevronRight, CupSoda } from 'lucide-react';
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { addDays, formatDateLabel, isValidDateString } from '../../../shared/time';
@@ -6,7 +6,7 @@ import { OUTING_LABEL } from '../../../shared/venue';
 import { useCatalog, usePlans } from '../api/queries';
 import { DateStrip } from '../components/DateStrip';
 import { DraftList } from '../components/DraftList';
-import { Cloche } from '../components/Illustrations';
+import { Cloche, TableForTwo } from '../components/Illustrations';
 import { Loading } from '../components/Loading';
 import { PlanCard } from '../components/PlanCard';
 import { groupByViewerDate, upcomingActiveDays } from '../lib/agenda';
@@ -51,6 +51,8 @@ export function HomePage() {
         </div>
       </section>
 
+      <DraftList />
+
       {catalogEmpty && (
         <div className="notice notice-butter">
           <Cloche className="notice-art" />
@@ -88,8 +90,11 @@ export function HomePage() {
             </p>
           ) : dayPlans.length === 0 ? (
             <div className="empty-day">
-              <p>呢日仲未有安排。</p>
-              <p className="muted small">食饭、奶茶、糖水，想几时去都可以另外约。</p>
+              <div>
+                <p>呢日仲未有安排。</p>
+                <p className="muted small">食饭、奶茶、糖水，想几时去都可以另外约。</p>
+              </div>
+              <TableForTwo className="empty-day-art" />
             </div>
           ) : (
             <ul className="plan-list">
@@ -107,7 +112,7 @@ export function HomePage() {
             接下来
           </h2>
           {upcoming.length === 0 && !plans.isPending ? (
-            <p className="muted small">下一餐仲未谂好。</p>
+            <p className="muted small">安排好之后，会按日子列喺呢度。</p>
           ) : (
             <ol className="agenda-list">
               {upcoming.map(([date, list]) => (
@@ -129,12 +134,12 @@ export function HomePage() {
                         })
                         .join(' · ')}
                     </span>
+                    <span className="agenda-jump">查看这天 <ChevronRight aria-hidden="true" /></span>
                   </button>
                 </li>
               ))}
             </ol>
           )}
-          <DraftList />
         </aside>
       </div>
     </div>

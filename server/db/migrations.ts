@@ -407,6 +407,22 @@ const MIGRATIONS: Migration[] = [
       CHECK(old_tag <> target_tag)
     );`,
   },
+  {
+    version: 11,
+    name: 'separate encrypted journal',
+    sql: `
+      CREATE TABLE journal_keys (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        salt BLOB NOT NULL,
+        wrapped BLOB NOT NULL
+      );
+      CREATE TABLE journal_entries (
+        id TEXT PRIMARY KEY,
+        version INTEGER NOT NULL CHECK (version > 0),
+        sealed BLOB NOT NULL
+      );
+    `,
+  },
 ];
 
 /** `upTo` exists for migration tests (to build an older schema); production always runs all. */

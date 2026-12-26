@@ -1,7 +1,7 @@
 // Bistro Express service worker.
 // Caches ONLY the public app shell and static build assets. API calls, media and auth are never
 // cached or intercepted. There is no offline submission queue — drafts live in localStorage.
-const CACHE = 'bistro-shell-v1';
+const CACHE = 'bistro-shell-v2';
 const BASE = '/bistro/';
 const SHELL = [BASE, `${BASE}manifest.webmanifest`, `${BASE}icons/icon.svg`, `${BASE}icons/icon-192.png`];
 

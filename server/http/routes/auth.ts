@@ -59,6 +59,7 @@ export function guestAuthRoutes() {
   r.post('/logout', (c) => {
     const app = c.get('app');
     const now = app.clock();
+    app.journal.logout(readGuestToken(c));
     app.repos.sessions.revoke(readGuestToken(c), now);
     clearGuestCookie(c);
     return ok(c, { loggedOut: true });

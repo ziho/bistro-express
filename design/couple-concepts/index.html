@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8ee">
+  <title>Bistro Express · 两个人的小饭桌</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", system-ui, sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: #f2eee9; color: #302923; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #ba4c3a; outline-offset: 3px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+    .wrap { max-width: 1120px; min-height: 100vh; margin: auto; padding: 32px 24px 64px; display: grid; grid-template-columns: minmax(290px, 390px) minmax(320px, 430px); justify-content: center; align-items: start; gap: clamp(32px, 8vw, 100px); }
+    .intro { position: sticky; top: 32px; }
+    .eyebrow { margin: 0 0 10px; color: #a24635; font-size: 12px; font-weight: 800; letter-spacing: .13em; }
+    h1 { margin: 0 0 12px; font-size: clamp(30px, 4vw, 43px); line-height: 1.13; letter-spacing: -.05em; }
+    .intro > p:not(.eyebrow) { margin: 0 0 26px; color: #685e54; font-size: 15px; line-height: 1.7; }
+    .mood-list { display: grid; gap: 10px; }
+    .mood-choice { width: 100%; display: flex; align-items: center; gap: 14px; min-height: 88px; padding: 12px 15px; border: 1px solid #ddd2c7; border-radius: 20px; background: #fffdf9; color: #302923; text-align: left; box-shadow: 0 5px 18px rgba(83,57,32,.025); }
+    .mood-choice[aria-pressed="true"] { border: 2px solid #b84c36; padding: 11px 14px; box-shadow: 0 8px 22px rgba(184,76,54,.1); }
+    .mood-choice .swatch { width: 49px; height: 49px; flex: none; display: grid; place-items: center; border-radius: 15px; font-size: 22px; }
+    .mood-choice .swatch.calm { background: #f5e6d9; color: #b34835; }
+    .mood-choice .swatch.date { background: #f8d9d3; color: #943e49; }
+    .mood-choice .swatch.alu { background: #dcebe0; color: #315f52; }
+    .mood-choice strong, .mood-choice small { display: block; }
+    .mood-choice strong { font-size: 15px; }
+    .mood-choice small { margin-top: 3px; color: #756a5f; font-size: 12px; }
+    .prototype-note { margin-top: 18px; padding: 14px 16px; border-radius: 16px; background: #ebe2d7; color: #65594d; font-size: 13px; line-height: 1.6; }
+    .prototype-note strong { color: #352c25; }
+    .quick-pages { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+    .quick-pages button { min-height: 36px; padding: 5px 12px; border: 1px solid #d5c8bb; border-radius: 999px; background: transparent; color: #5d5147; font-size: 12px; font-weight: 700; }
+    .quick-pages button[aria-pressed="true"] { background: #302923; border-color: #302923; color: #fff; }
+    .device { width: min(100%, 430px); margin: 0 auto; padding: 8px; border: 1px solid #d3c9bd; border-radius: 43px; background: #211f1d; box-shadow: 0 36px 65px rgba(41,29,19,.21), 0 8px 22px rgba(41,29,19,.12); }
+    .screen { position: relative; width: 100%; min-height: 770px; overflow: hidden; border-radius: 36px; background: var(--bg); color: var(--ink); }
+    .screen[data-mood="calm"] { --bg:#fff8ee; --paper:#fffdf8; --soft:#f9eee3; --tint:#f6e4dc; --ink:#302923; --ink2:#5c5149; --muted:#766b61; --line:#e9dfd2; --accent:#ba4932; --accent-ink:#fff; --accent-light:#aa402e; --green:#427c5c; --green-soft:#e5f1e6; --decoration:#e9bfb1; }
+    .screen[data-mood="date"] { --bg:#fff7f4; --paper:#fffdfb; --soft:#fbece7; --tint:#f8deda; --ink:#36262a; --ink2:#665057; --muted:#79656b; --line:#eddfdf; --accent:#a83951; --accent-ink:#fff; --accent-light:#a83951; --green:#4f7654; --green-soft:#e8f1e5; --decoration:#e5a9b7; }
+    .screen[data-mood="alu"] { --bg:#f9f8ef; --paper:#fffefa; --soft:#ebf1e8; --tint:#dcece2; --ink:#233b32; --ink2:#456055; --muted:#61766a; --line:#dce6dc; --accent:#356d58; --accent-ink:#fff; --accent-light:#356d58; --green:#356d58; --green-soft:#e2f0e4; --decoration:#b4d5c5; }
+    .appbar { height: 69px; display: flex; align-items: center; justify-content: space-between; padding: 17px 18px 10px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 86%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+    .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-size: 17px; font-family: "Iowan Old Style", "Songti SC", serif; font-weight: 750; letter-spacing: -.03em; }
+    .brand-logo { display: grid; place-items: center; width: 27px; height: 27px; border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); }
+    .brand-logo::after { content: ""; width: 14px; height: 14px; border-radius: 53% 46% 47% 55%; background: #d2533c; box-shadow: inset -3px 2px rgba(255,255,255,.3); }
+    .head-icon { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 14px; background: transparent; color: var(--ink2); font-size: 23px; }
+    .head-icon:hover { background: var(--soft); }
+    .app-main { height: 621px; overflow-y: auto; overscroll-behavior: contain; padding: 18px 17px 34px; scrollbar-width: thin; }
+    .view { animation: enter .2s ease-out; }
+    @keyframes enter { from { opacity: .5; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .mini-eyebrow { margin: 0 0 4px; color: var(--accent-light); font-size: 11px; font-weight: 800; letter-spacing: .09em; }
+    .view h2 { margin: 0; font-size: 30px; line-height: 1.2; letter-spacing: -.05em; }
+    .sub { margin: 7px 0 17px; color: var(--muted); font-size: 13px; }
+    .calm-only, .date-only, .alu-only { display: none !important; }
+    .screen[data-mood="calm"] .calm-only { display: revert !important; }
+    .screen[data-mood="date"] .date-only { display: revert !important; }
+    .screen[data-mood="alu"] .alu-only { display: revert !important; }
+    .date-only.block, .alu-only.block, .calm-only.block { display: none !important; }
+    .screen[data-mood="calm"] .calm-only.block, .screen[data-mood="date"] .date-only.block, .screen[data-mood="alu"] .alu-only.block { display: block !important; }
+    .days { display: flex; gap: 7px; margin: 17px -17px 13px; padding: 0 17px 5px; overflow-x: auto; scrollbar-width: none; }
+    .days::-webkit-scrollbar { display: none; }
+    .day { flex: 0 0 66px; min-height: 72px; display: grid; place-items: center; gap: 0; padding: 7px 4px; border: 1px solid var(--line); border-radius: 17px; background: var(--paper); color: var(--ink); }
+    .day small { color: var(--muted); font-size: 11px; }
+    .day strong { font-size: 20px; line-height: 1; }
+    .day[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+    .day[aria-pressed="true"] small { color: var(--accent-ink); }
+    .card { border: 1px solid var(--line); border-radius: 22px; background: var(--paper); box-shadow: 0 5px 15px rgba(63,37,18,.035); }
+    .today { position: relative; padding: 19px; overflow: hidden; }
+    .today-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .today-head h3 { margin: 0; font-size: 17px; }
+    .today-head span { color: var(--muted); font-size: 12px; }
+    .meal-row { display: flex; align-items: center; gap: 11px; margin: 16px 0; padding: 13px; border-radius: 15px; background: var(--soft); }
+    .meal-symbol { width: 39px; height: 39px; flex: none; display: grid; place-items: center; border-radius: 13px; background: var(--tint); color: var(--accent); font-size: 21px; }
+    .meal-row strong { display: block; font-size: 15px; }
+    .meal-row small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+    .button { width: 100%; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); font-weight: 750; text-decoration: none; }
+    .button.primary { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+    .button.soft { border-color: transparent; background: var(--tint); color: var(--accent-light); }
+    .button.small { min-height: 42px; font-size: 13px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin: 19px 2px 9px; }
+    .section-head h3 { margin: 0; font-size: 16px; }
+    .section-head span { color: var(--muted); font-size: 12px; }
+    .mini-card { width: 100%; display: flex; align-items: center; gap: 11px; padding: 12px; border: 1px solid var(--line); border-radius: 17px; background: var(--paper); color: var(--ink); text-align: left; }
+    .mini-card + .mini-card { margin-top: 8px; }
+    .mini-card .tiny-icon { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--soft); color: var(--accent); font-size: 19px; }
+    .mini-card strong { display: block; font-size: 14px; }
+    .mini-card small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+    .mini-card .arrow { margin-left: auto; color: var(--muted); font-size: 18px; }
+    .nudge { margin-top: 14px; display: flex; gap: 11px; padding: 13px; border-radius: 17px; background: var(--soft); color: var(--ink2); font-size: 12px; line-height: 1.5; }
+    .nudge p { margin: 0; }
+    .nudge strong { color: var(--ink); }
+    .nudge .ornament { color: var(--accent); font-size: 21px; line-height: 1; }
+    .mascot { width: 55px; height: 55px; flex: none; object-fit: contain; image-rendering: pixelated; }
+    .screen[data-mood="date"] .today { background: linear-gradient(145deg, #fffdfb 65%, #fff3ef); }
+    .screen[data-mood="date"] .today::after { content: "♡"; position: absolute; top: -39px; right: 14px; color: #f8dedb; font-size: 125px; line-height: 1; pointer-events: none; }
+    .screen[data-mood="date"] .today > * { position: relative; z-index: 1; }
+    .screen[data-mood="date"] .meal-row { border: 1px dashed #e7b9bd; background: #fff9f8; }
+    .screen[data-mood="date"] .day { border-radius: 13px; }
+    .screen[data-mood="alu"] .hello { display: grid; grid-template-columns: 1fr 82px; align-items: end; }
+    .hello-art { width: 86px; height: 86px; object-fit: contain; image-rendering: pixelated; }
+    .screen[data-mood="alu"] .today { border-color: #c8ddcd; }
+    .screen[data-mood="alu"] .nudge { align-items: center; background: #e6f0e8; }
+    .screen[data-mood="alu"] .nudge .ornament { display: none; }
+    .receipt { border-top: 1px dashed var(--decoration); border-bottom: 1px dashed var(--decoration); padding: 9px 0; margin-top: 8px; color: var(--accent-light); font-size: 12px; font-weight: 750; letter-spacing: .05em; text-align: center; }
+    .page-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .page-heading .count { margin-top: 4px; padding: 5px 9px; border-radius: 999px; background: var(--tint); color: var(--accent-light); font-size: 12px; font-weight: 750; white-space: nowrap; }
+    .search { width: 100%; min-height: 45px; margin: 6px 0 12px; padding: 0 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); color: var(--ink); }
+    .chips { display: flex; gap: 7px; margin: 0 -17px 12px; padding: 0 17px 3px; overflow-x: auto; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex: none; min-height: 38px; padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink2); font-size: 12px; font-weight: 700; }
+    .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--tint); color: var(--accent-light); }
+    .food { display: grid; grid-template-columns: 48px 1fr 56px; align-items: center; gap: 10px; padding: 13px; margin-bottom: 9px; border: 1px solid var(--line); border-radius: 17px; background: var(--paper); }
+    .food .symbol { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 13px; background: var(--soft); font-size: 23px; }
+    .food strong { display: block; font-size: 14px; }
+    .food small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+    .pick { width: 56px; min-height: 38px; padding: 4px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); color: var(--ink2); font-size: 12px; font-weight: 750; }
+    .pick[aria-pressed="true"] { border-color: transparent; background: var(--green-soft); color: var(--green); }
+    .pick-footer { position: sticky; bottom: -34px; margin: 12px -17px -34px; padding: 10px 17px 20px; border-top: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 94%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .pick-footer p { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
+    .shop-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 15px; margin: 14px 0 10px; border-radius: 18px; background: var(--tint); }
+    .shop-summary small { display: block; color: var(--ink2); font-size: 11px; }
+    .shop-summary strong { display: block; margin-top: 2px; color: var(--accent-light); font-size: 24px; line-height: 1.1; }
+    .shop-summary .right { text-align: right; }
+    .shop-summary .right strong { color: var(--ink); }
+    .shop-item { display: flex; align-items: center; gap: 12px; min-height: 67px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+    .shop-item:last-child { border-bottom: 0; }
+    .shop-item input { appearance: none; width: 26px; height: 26px; flex: none; border: 1.5px solid var(--accent); border-radius: 9px; background: var(--paper); cursor: pointer; }
+    .shop-item input:checked { background: var(--green); border-color: var(--green); }
+    .shop-item input:checked::after { content: "✓"; display: grid; place-items: center; color: #fff; font-size: 17px; }
+    .shop-item strong { display: block; font-size: 14px; }
+    .shop-item small { display: block; color: var(--muted); font-size: 11px; }
+    .shop-item:has(input:checked) strong { text-decoration: line-through; color: var(--muted); }
+    .bottom-nav { position: absolute; left: 11px; right: 11px; bottom: 11px; height: 65px; display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; padding: 5px; border: 1px solid var(--line); border-radius: 21px; background: color-mix(in srgb, var(--paper) 90%, transparent); box-shadow: 0 9px 24px rgba(38,22,15,.1); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+    .bottom-nav button { display: grid; place-items: center; align-content: center; gap: 1px; min-width: 0; border: 0; border-radius: 16px; background: transparent; color: var(--ink2); font-size: 11px; font-weight: 750; }
+    .bottom-nav button[aria-current="page"] { background: var(--tint); color: var(--accent-light); }
+    .bottom-nav .nav-icon { font-size: 19px; line-height: 1; }
+    .toast { position: absolute; z-index: 20; left: 16px; right: 16px; bottom: 85px; padding: 11px 14px; border-radius: 13px; background: #2d2925; color: white; font-size: 12px; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+    @media (max-width: 760px) { .wrap { display: block; padding: 20px 12px 35px; } .intro { position: static; max-width: 430px; margin: 0 auto 22px; } .intro > p:not(.eyebrow) { margin-bottom: 15px; } .mood-list { grid-template-columns: repeat(3,1fr); gap: 6px; } .mood-choice { display: block; min-height: 72px; padding: 9px; border-radius: 14px; } .mood-choice[aria-pressed="true"] { padding: 8px; } .mood-choice .swatch { width: 28px; height: 28px; margin-bottom: 5px; border-radius: 9px; font-size: 15px; } .mood-choice strong { font-size: 11px; } .mood-choice small { display: none; } .prototype-note { margin-top: 10px; padding: 10px 12px; font-size: 12px; } .quick-pages { margin-top: 10px; } .device { padding: 5px; border-radius: 37px; } .screen { min-height: 760px; border-radius: 32px; } }
+    @media (max-width: 370px) { .screen { min-height: 715px; } .app-main { height: 566px; } .device { border-radius: 32px; } .screen { border-radius: 28px; } }
+    @media (prefers-reduced-motion: reduce) { .view { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="intro">
+      <p class="eyebrow">BISTRO EXPRESS · INTERACTIVE CONCEPTS</p>
+      <h1>两个人的小饭桌，<br>可以更有温度。</h1>
+      <p>同一套功能，试三种亲密程度。先选气质，再点下面的页面或手机里的按钮。内容都是示例，不会写入正式数据。</p>
+      <div class="mood-list" role="group" aria-label="选择界面气质">
+        <button class="mood-choice" type="button" data-mood-button="calm" aria-pressed="true"><span class="swatch calm" aria-hidden="true">♡</span><span><strong>01 · 日常小馆</strong><small>克制、好用，情侣感藏在细节里</small></span></button>
+        <button class="mood-choice" type="button" data-mood-button="date" aria-pressed="false"><span class="swatch date" aria-hidden="true">✿</span><span><strong>02 · 约会手账</strong><small>像一张两个人的用餐邀请</small></span></button>
+        <button class="mood-choice" type="button" data-mood-button="alu" aria-pressed="false"><span class="swatch alu" aria-hidden="true">✦</span><span><strong>03 · 啊绿陪吃</strong><small>让现有吉祥物偶尔来帮忙</small></span></button>
+      </div>
+      <div class="quick-pages" role="group" aria-label="切换示例页面">
+        <button type="button" data-page-button="home" aria-pressed="true">首页</button>
+        <button type="button" data-page-button="picker" aria-pressed="false">选菜</button>
+        <button type="button" data-page-button="shopping" aria-pressed="false">采购</button>
+      </div>
+      <div class="prototype-note"><strong>建议先看 01：</strong>把便利性作为底座；如果你们喜欢，再从 02、03 选几处小惊喜加进去。原型中的日期、菜品、数量只是演示。</div>
+    </aside>
+
+    <div class="device" aria-label="手机端交互原型">
+      <div class="screen" id="screen" data-mood="calm">
+        <header class="appbar">
+          <a class="brand" href="#calm" aria-label="Bistro Express 首页"><span class="brand-logo" aria-hidden="true"></span>Bistro Express</a>
+          <button class="head-icon" type="button" id="head-menu" aria-label="原型说明">⋯</button>
+        </header>
+        <main class="app-main" id="app-main">
+          <section class="view" data-page="home" aria-label="首页示例">
+            <div class="hello">
+              <div>
+                <p class="mini-eyebrow calm-only">两个人的下一餐</p>
+                <p class="mini-eyebrow date-only">♡ OUR LITTLE DATE</p>
+                <p class="mini-eyebrow alu-only">啊绿今日值班</p>
+                <h2 class="calm-only">今晚食咩好？</h2>
+                <h2 class="date-only">留一餐给我们</h2>
+                <h2 class="alu-only">今晚一起开餐！</h2>
+                <p class="sub calm-only">屋企煮、出街食，选一件开心的小事。</p>
+                <p class="sub date-only">约好了时间，剩下的慢慢挑。</p>
+                <p class="sub alu-only">啊绿已经把小饭桌擦干净啦。</p>
+              </div>
+              <img class="hello-art alu-only" src="assets/alu-front.png" alt="" loading="lazy">
+            </div>
+            <div class="days" role="group" aria-label="选择日期">
+              <button class="day" type="button" aria-pressed="true"><small>今天</small><strong>26</strong></button>
+              <button class="day" type="button" aria-pressed="false"><small>明天</small><strong>27</strong></button>
+              <button class="day" type="button" aria-pressed="false"><small>周一</small><strong>28</strong></button>
+              <button class="day" type="button" aria-pressed="false"><small>周二</small><strong>29</strong></button>
+              <button class="day" type="button" aria-pressed="false"><small>周三</small><strong>30</strong></button>
+            </div>
+            <div class="card today">
+              <div class="today-head"><h3 id="selected-day-title">今天 · 12月26日</h3><span>1 次安排</span></div>
+              <div class="meal-row"><div class="meal-symbol" aria-hidden="true">✦</div><div><strong>19:00 · 小馆吃饭</strong><small>两个人 · 已选 2 道菜</small></div></div>
+              <button class="button primary" type="button" data-go="picker">看看想吃什么 <span aria-hidden="true">→</span></button>
+              <div class="receipt date-only block">DATE NIGHT · 12.26 · RESERVED FOR TWO</div>
+            </div>
+            <div class="section-head"><h3>下一步</h3><span>只看现在要做的事</span></div>
+            <button class="mini-card" type="button" data-go="shopping"><span class="tiny-icon" aria-hidden="true">✓</span><span><strong>这顿还差 3 样食材</strong><small>青菜、番茄、牛奶</small></span><span class="arrow" aria-hidden="true">›</span></button>
+            <button class="mini-card" type="button" data-go="picker"><span class="tiny-icon" aria-hidden="true">✧</span><span><strong>再加一道喜欢的菜</strong><small>想起什么，随时补上</small></span><span class="arrow" aria-hidden="true">›</span></button>
+            <div class="nudge calm-only block"><span class="ornament" aria-hidden="true">♡</span><p><strong>留点小期待。</strong> 这顿饭是一起选的，准备起来也会轻松些。</p></div>
+            <div class="nudge date-only block"><span class="ornament" aria-hidden="true">✿</span><p><strong>今天的小约定</strong><br>把普通的一餐，过成值得记住的晚上。</p></div>
+            <div class="nudge alu-only block"><img class="mascot" src="assets/alu-front.png" alt=""><p><strong>啊绿提醒：</strong>番茄和牛奶还没买，出门前看一眼清单哦。</p></div>
+          </section>
+
+          <section class="view" data-page="picker" aria-label="选菜示例" hidden>
+            <div class="page-heading"><div><p class="mini-eyebrow">今晚 · 两个人</p><h2>想吃什么？</h2></div><span class="count" id="picked-count">已选 2 道</span></div>
+            <p class="sub">先挑喜欢的，其他待会儿再说。</p>
+            <label class="sr-only" for="dish-search">搜索菜名</label><input class="search" id="dish-search" type="search" placeholder="搜索菜名">
+            <div class="chips" role="group" aria-label="菜品分类"><button class="chip" type="button" aria-pressed="true" data-filter="all">全部</button><button class="chip" type="button" aria-pressed="false" data-filter="quick">省心</button><button class="chip" type="button" aria-pressed="false" data-filter="favorite">常吃</button><button class="chip" type="button" aria-pressed="false" data-filter="sweet">饭后甜点</button></div>
+            <div class="foods">
+              <div class="food" data-tags="quick favorite" data-name="番茄鸡蛋面"><span class="symbol" aria-hidden="true">🍅</span><span><strong>番茄鸡蛋面</strong><small>30 分钟 · 热乎乎</small></span><button class="pick" type="button" aria-pressed="true" aria-label="取消番茄鸡蛋面">已选</button></div>
+              <div class="food" data-tags="favorite" data-name="蒜香烤鸡"><span class="symbol" aria-hidden="true">🍗</span><span><strong>蒜香烤鸡</strong><small>两个人刚刚好</small></span><button class="pick" type="button" aria-pressed="true" aria-label="取消蒜香烤鸡">已选</button></div>
+              <div class="food" data-tags="quick" data-name="清炒时蔬"><span class="symbol" aria-hidden="true">🥬</span><span><strong>清炒时蔬</strong><small>15 分钟 · 清爽一点</small></span><button class="pick" type="button" aria-pressed="false" aria-label="选择清炒时蔬">添加</button></div>
+              <div class="food" data-tags="sweet" data-name="焦糖布丁"><span class="symbol" aria-hidden="true">🍮</span><span><strong>焦糖布丁</strong><small>饭后的一点甜</small></span><button class="pick" type="button" aria-pressed="false" aria-label="选择焦糖布丁">添加</button></div>
+            </div>
+            <div class="pick-footer"><p>已经选了喜欢的，下一步再看食材。</p><button class="button primary" type="button" data-go="shopping">查看这一餐的准备 <span aria-hidden="true">→</span></button></div>
+          </section>
+
+          <section class="view" data-page="shopping" aria-label="采购示例" hidden>
+            <p class="mini-eyebrow">今晚 · 19:00 · 小馆吃饭</p><h2>一起准备这顿饭</h2><p class="sub">只把还要买的放在前面，买过的留在下面。</p>
+            <div class="shop-summary"><div><small>还要买</small><strong id="need-count">3 样</strong></div><div class="right"><small>已准备</small><strong id="ready-count">2 / 5</strong></div></div>
+            <div class="card" style="padding: 4px 15px;">
+              <label class="shop-item"><input type="checkbox" data-shop="青菜"><span><strong>青菜</strong><small>1 把 · 清炒时蔬</small></span></label>
+              <label class="shop-item"><input type="checkbox" data-shop="番茄"><span><strong>番茄</strong><small>2 个 · 番茄鸡蛋面</small></span></label>
+              <label class="shop-item"><input type="checkbox" data-shop="牛奶"><span><strong>牛奶</strong><small>1 盒 · 饭后甜点</small></span></label>
+              <label class="shop-item"><input type="checkbox" data-shop="鸡蛋" checked><span><strong>鸡蛋</strong><small>家里有 · 番茄鸡蛋面</small></span></label>
+              <label class="shop-item"><input type="checkbox" data-shop="鸡肉" checked><span><strong>鸡肉</strong><small>已经买好 · 蒜香烤鸡</small></span></label>
+            </div>
+            <div class="nudge calm-only block"><span class="ornament" aria-hidden="true">✓</span><p><strong>快准备好啦。</strong> 点一下食材，就能更新这份示例清单。</p></div>
+            <div class="nudge date-only block"><span class="ornament" aria-hidden="true">♡</span><p><strong>我们的准备进度：</strong> 再带回三样，今晚就能开饭。</p></div>
+            <div class="nudge alu-only block"><img class="mascot" src="assets/alu-front.png" alt=""><p><strong>啊绿把清单拿好啦。</strong> 买完一项就点一下，别漏掉牛奶。</p></div>
+          </section>
+        </main>
+        <nav class="bottom-nav" aria-label="示例导航"><button type="button" data-nav="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>安排</button><button type="button" data-nav="picker"><span class="nav-icon" aria-hidden="true">✦</span>选菜</button><button type="button" data-nav="shopping"><span class="nav-icon" aria-hidden="true">✓</span>采购</button></nav>
+        <div class="toast" role="status" id="toast" hidden></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const screen = document.getElementById('screen');
+    const main = document.getElementById('app-main');
+    const toast = document.getElementById('toast');
+    const moods = new Set(['calm', 'date', 'alu']);
+    let currentPage = 'home';
+    let filter = 'all';
+    let toastTimer;
+    function notice(message) { toast.textContent = message; toast.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.hidden = true; }, 2600); }
+    function mood(name) { if (!moods.has(name)) name = 'calm'; screen.dataset.mood = name; document.querySelectorAll('[data-mood-button]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.moodButton === name))); if (location.hash !== '#' + name) location.hash = name; }
+    function page(name) { currentPage = name; document.querySelectorAll('.view').forEach(el => { el.hidden = el.dataset.page !== name; }); document.querySelectorAll('[data-page-button]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.pageButton === name))); document.querySelectorAll('[data-nav]').forEach(el => { if (el.dataset.nav === name) el.setAttribute('aria-current','page'); else el.removeAttribute('aria-current'); }); main.scrollTop = 0; }
+    function updateFood() { const n = document.querySelectorAll('.pick[aria-pressed="true"]').length; document.getElementById('picked-count').textContent = `已选 ${n} 道`; }
+    function updateShop() { const items = [...document.querySelectorAll('[data-shop]')]; const ready = items.filter(el => el.checked).length; document.getElementById('need-count').textContent = `${items.length - ready} 样`; document.getElementById('ready-count').textContent = `${ready} / ${items.length}`; }
+    function updateFilter() { const query = document.getElementById('dish-search').value.trim().toLocaleLowerCase('zh-CN'); document.querySelectorAll('.food').forEach(el => { el.hidden = (filter !== 'all' && !el.dataset.tags.split(' ').includes(filter)) || !el.dataset.name.toLocaleLowerCase('zh-CN').includes(query); }); }
+    document.addEventListener('click', event => {
+      const moodButton = event.target.closest('[data-mood-button]'); if (moodButton) { mood(moodButton.dataset.moodButton); return; }
+      const nav = event.target.closest('[data-nav], [data-page-button], [data-go]'); if (nav) { page(nav.dataset.nav || nav.dataset.pageButton || nav.dataset.go); return; }
+      const day = event.target.closest('.day'); if (day) { document.querySelectorAll('.day').forEach(el => el.setAttribute('aria-pressed','false')); day.setAttribute('aria-pressed','true'); document.getElementById('selected-day-title').textContent = `${day.querySelector('small').textContent} · 12月${day.querySelector('strong').textContent}日`; notice('日期已切换（示例内容保持一致）'); return; }
+      const chip = event.target.closest('[data-filter]'); if (chip) { filter = chip.dataset.filter; document.querySelectorAll('[data-filter]').forEach(el => el.setAttribute('aria-pressed', String(el === chip))); updateFilter(); return; }
+      const pick = event.target.closest('.pick'); if (pick) { const selected = pick.getAttribute('aria-pressed') !== 'true'; pick.setAttribute('aria-pressed', String(selected)); pick.textContent = selected ? '已选' : '添加'; pick.setAttribute('aria-label', `${selected ? '取消' : '选择'}${pick.parentElement.dataset.name}`); updateFood(); return; }
+      if (event.target.closest('#head-menu')) notice('这是独立原型；页面不会保存或更改正式数据。');
+    });
+    document.getElementById('dish-search').addEventListener('input', updateFilter);
+    document.querySelectorAll('[data-shop]').forEach(el => el.addEventListener('change', updateShop));
+    window.addEventListener('hashchange', () => mood(location.hash.slice(1)));
+    mood(location.hash.slice(1) || 'calm'); page(currentPage); updateFood(); updateShop();
+  </script>
+</body>
+</html>

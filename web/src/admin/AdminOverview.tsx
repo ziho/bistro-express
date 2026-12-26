@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { Bell, CalendarDays, ChevronRight, Settings, Store, Utensils, type LucideIcon } from 'lucide-react';
+import { Bell, CalendarDays, ChevronRight, Settings, Sprout, Store, Utensils, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router';
 import { isPastDate } from '../../../shared/time';
 import { NOTIFICATION_HISTORY } from '../../../shared/constants';
@@ -113,6 +113,7 @@ export function AdminOverview() {
           attention={bark.data ? bark.data.enabled && !bark.data.configured : false}
           description="Bark 推送设备和店铺地区识别服务。"
         />
+        <Tile to="/admin/journal" title="啊绿面壁" Icon={Sprout} status={null} description="设置或更改共用口令。" />
       </ul>
     </div>
   );

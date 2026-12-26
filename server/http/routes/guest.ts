@@ -9,6 +9,7 @@ import { idempotencyKey, ok, readJson, requireGuestAccess } from '../helpers.js'
 import type { Ctx, HonoEnv } from '../types.js';
 import { registerCalendarRoute } from './calendar.js';
 import { registerShoppingRoutes } from './shopping.js';
+import { journalRoutes } from './journal.js';
 import { readVenueTagAliases } from '../../repos/venueTags.js';
 
 function optionalDate(c: Ctx, name: string): string | undefined {
@@ -81,6 +82,7 @@ export function guestRoutes() {
   });
 
   registerShoppingRoutes(r);
+  r.route('/journal', journalRoutes());
 
   r.get('/media/:id/:variant', async (c) => {
     const variant = c.req.param('variant') as MediaVariant;

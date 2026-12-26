@@ -25,8 +25,8 @@ export function GatePage() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (message?.tone === 'wrong') inputRef.current?.focus();
-  }, [message]);
+    if (message?.tone === 'wrong' || (message?.tone === 'error' && !date)) inputRef.current?.focus();
+  }, [date, message]);
 
   useEffect(() => {
     if (!lockedUntil) return;
@@ -87,7 +87,7 @@ export function GatePage() {
             value={date}
             onChange={(e) => setDate(e.target.value)}
             aria-describedby={message ? 'gate-msg' : undefined}
-            aria-invalid={message?.tone === 'wrong' ? true : undefined}
+            aria-invalid={message?.tone === 'wrong' || (message?.tone === 'error' && !date) ? true : undefined}
             required
           />
           <button type="submit" className="btn btn-primary btn-block" disabled={busy || lockedUntil > Date.now()}>
